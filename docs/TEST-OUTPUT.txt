@@ -1,0 +1,76 @@
+
+> loyal-dryclean-record@1.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# (node:1263) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: money, Indian phones, fractional weight and CSV injection protection
+ok 1 - money, Indian phones, fractional weight and CSV injection protection
+  ---
+  duration_ms: 2.157364
+  type: 'test'
+  ...
+# Subtest: unauthenticated, cross-origin and unsupported routes are rejected
+ok 2 - unauthenticated, cross-origin and unsupported routes are rejected
+  ---
+  duration_ms: 28.842328
+  type: 'test'
+  ...
+# Subtest: order and initial payment commit atomically; retry is idempotent; stale conflict
+ok 3 - order and initial payment commit atomically; retry is idempotent; stale conflict
+  ---
+  duration_ms: 22.240122
+  type: 'test'
+  ...
+# Subtest: invalid payment, duplicate customer, invalid stage, stale rate and cancellation protect records
+ok 4 - invalid payment, duplicate customer, invalid stage, stale rate and cancellation protect records
+  ---
+  duration_ms: 8.695636
+  type: 'test'
+  ...
+# Subtest: partial payments, reversal, stage history and historical rate snapshots
+ok 5 - partial payments, reversal, stage history and historical rate snapshots
+  ---
+  duration_ms: 17.091237
+  type: 'test'
+  ...
+# Subtest: transaction rollback when order item collides after customer insert
+ok 6 - transaction rollback when order item collides after customer insert
+  ---
+  duration_ms: 4.765076
+  type: 'test'
+  ...
+# Subtest: parallel same-revision writes allow one winner only
+ok 7 - parallel same-revision writes allow one winner only
+  ---
+  duration_ms: 3.736823
+  type: 'test'
+  ...
+# Subtest: Access JWT verifies signature, issuer, audience, expiry and owner email
+ok 8 - Access JWT verifies signature, issuer, audience, expiry and owner email
+  ---
+  duration_ms: 297.360738
+  type: 'test'
+  ...
+# Subtest: offline queue replays deterministically and refuses stale base revisions
+ok 9 - offline queue replays deterministically and refuses stale base revisions
+  ---
+  duration_ms: 4.647221
+  type: 'test'
+  ...
+# Subtest: SQLite backup can restore order and payment history into a separate database
+ok 10 - SQLite backup can restore order and payment history into a separate database
+  ---
+  duration_ms: 12.333944
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 481.930956
