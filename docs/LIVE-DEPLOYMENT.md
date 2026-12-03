@@ -1,12 +1,13 @@
-# Live deployment — December 3, 2026
+# TLDC production deployment
 
-- Worker: tldc-app; production hostname: https://tldc-app.pixelgig.workers.dev/
-- Cloudflare D1: tldc-db (APAC), schema initialized by the Cloudflare query API. Verified five unconfigured sample services, zero orders and revision zero. Do not re-run the initial schema on this database. Before future Wrangler migration commands, reconcile the migration ledger with the already-applied initial SQL.
-- Access: exact hostname; email OTP provider; one allow rule restricted to the connected account administrator for initial testing. The shop owner's email was not supplied. Do not assume it or grant broad access.
-- Access secrets configured via the deployment API, not committed. Preview URLs disabled.
-- The initial REST deployment embeds the small static frontend in an ES module because the connector cannot pass a custom asset-upload session authorization header. See scripts/build-embedded.js and scripts/deploy-entry.js to reproduce the module layout. All requests count toward Worker quotas. The original wrangler.toml supports native static assets for future deployment.
-- Local API/domain suite: 10/10 passed again. Cloudflare upload and subdomain enablement succeeded; remote interactive login and mobile/browser acceptance have not been verified. An independent web checker could not open the URL.
-- The SVG icon replaces the original PNGs in the imported manifest and service-worker cache. The original mobile browser smoke harness and two supplementary reference documents were not transferred during this import; the existing ZIP retains them. This does not affect the core runtime or API tests.
-- Free-tier target; no paid products requested.
-
-The repository is public. Keep credentials, customer data, backups, and private operational records out of Git. Do not enter live customer records until authenticated access and real-device acceptance have been verified.
+- Public hostname: https://tldc.pages.dev/
+- Owner area: https://tldc.pages.dev/admin/ (the shorter /admin redirects to /admin/).
+- Production Pages Functions bind the existing tldc-db D1 database. Preview has no database binding; fail-open is disabled.
+- Application authentication uses private username/password, PBKDF2-SHA256 with a unique salt, expiring hashed session tokens, HttpOnly/Secure/SameSite cookies, same-origin request validation and throttling. Email is an optional contact field, not verified recovery. Password change requires the current password and revokes all sessions.
+- The owner auth tables and actual rate-card migration have been applied. No initial owner credentials were stored because the connector blocked credential-provisioning operations. The API fails closed until a real owner account is provisioned.
+- Run npm install and npm run owner:setup from an authenticated Wrangler environment to create a single owner interactively (never put passwords on command lines or in Git). Or use npm run owner:setup -- --setup-link for an expiring one-use enrollment URL. Neither route changes an existing owner.
+- Direct Pages upload embeds the static frontend in the Worker to avoid a separate asset-upload authorization requirement. Native Pages build is available via npm run build:pages. No paid products requested; billing-read permission unavailable.
+- Cloudflare reported successful production deployment. Independent browser and authenticated end-to-end checks remain pending. Do not enter real customer records until these pass.
+- Legacy Worker deployment is retained for rollback until the Pages owner login is verified. Do not share the legacy URL.
+- Initial SQL was applied via Cloudflare query API. Reconcile the Wrangler migration ledger before running future migration commands; do not re-run initial SQL.
+- Repository is public: never commit credentials, hashes, customer records or backups.
