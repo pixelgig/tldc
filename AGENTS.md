@@ -1,0 +1,3 @@
+# TLDC agent workflow
+
+When the user authorizes work, use connected tools to implement, test, commit and deploy directly. Investigate and exhaust safe available options before asking the user to perform manual setup. Escalate only genuine permission, identity, billing, security or account-owner blockers. Never claim success without checking actual results. Preserve the ₹0/month constraint; do not enable paid plans or metered services. Keep customer records, backups and credentials out of Git; authenticate private APIs and fail closed. Do not assume the shop owner's email address. Preserve app independence, use branches for incomplete work, verify tests before promotion, and report limitations clearly.

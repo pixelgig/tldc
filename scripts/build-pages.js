@@ -1,0 +1,2 @@
+import {cp,mkdir,rm,writeFile} from 'node:fs/promises';
+await rm('dist',{recursive:true,force:true});await cp('public','dist',{recursive:true});await mkdir('dist/_worker.js',{recursive:true});await cp('src/worker.js','dist/_worker.js/index.js');await cp('src/auth.js','dist/_worker.js/auth.js');await cp('public/domain.js','dist/_worker.js/domain.js');const {readFile}=await import('node:fs/promises');const p='dist/_worker.js/index.js';await writeFile(p,(await readFile(p,'utf8')).replace("../public/domain.js","./domain.js"));

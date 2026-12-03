@@ -1,0 +1,8 @@
+name = "tldc-app"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "./dist"
+[[d1_databases]]
+binding = "DB"
+database_name = "tldc-db"
+database_id = "5c16957b-ea0e-401c-9a85-f0aff653bd6c"
+migrations_dir = "migrations"

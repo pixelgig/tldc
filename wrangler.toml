@@ -1,0 +1,15 @@
+name = "tldc-app"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+[[d1_databases]]
+binding = "DB"
+database_name = "tldc-db"
+database_id = "5c16957b-ea0e-401c-9a85-f0aff653bd6c"
+migrations_dir = "migrations"
+# Keep ACCESS_TEAM_DOMAIN, ACCESS_AUD and OWNER_EMAIL in Worker secrets.
