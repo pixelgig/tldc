@@ -16,7 +16,11 @@ npm run demo
 
 Open **http://127.0.0.1:8788/?demo=1** in a current browser. No dependencies need to be installed for this command. The demo has its own IndexedDB database, sample services with blank rates, and no preloaded customer data. Enter fictional customers and quoted test prices. Demo calls and WhatsApp sends are disabled; it never accesses D1. Avoid entering actual personal information in the demo. Keep the terminal open while using the demo.
 
-## Real deployment
+## Current production routes
+
+Public website: https://tldc.pages.dev/ · Private owner register: https://tldc.pages.dev/admin/. The Pages version uses application-owned login, not Cloudflare Access. See [current deployment and initial owner enrollment](docs/LIVE-DEPLOYMENT.md). The legacy deployment instructions below are retained for reference.
+
+## Legacy deployment
 
 Follow [docs/DEPLOY.md](docs/DEPLOY.md) in order. You need a free Cloudflare account, an approved owner email address, and a D1 database ID. The recommended deployment serves static assets and the authenticated API from the same free `workers.dev` host. A Cloudflare Pages advanced-mode build is also included. The static frontend alone can be served on Pages/GitHub Pages for demo purposes; live private data requires the same-origin authenticated Worker/Pages Function.
 
