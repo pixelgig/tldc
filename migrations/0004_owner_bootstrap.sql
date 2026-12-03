@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS owner_bootstrap (id INTEGER PRIMARY KEY CHECK(id=1), username TEXT NOT NULL, token_hash TEXT NOT NULL, expires_at INTEGER NOT NULL);
