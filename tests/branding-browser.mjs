@@ -9,7 +9,7 @@ const server=createServer(async(req,res)=>{try{const r=await pagesFetch(new Requ
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('https://images.pexels.com/**',r=>r.abort());
 try{
-await page.goto(base+'/');await page.locator('#rate-tools').waitFor();assert.equal(await page.locator('.rate-row').count(),26);
+await page.goto(base+'/');await page.locator('#tools').waitFor();assert.equal(await page.locator('.rate-row').count(),26);
 for(const width of [320,390,600,768,900,1440]){await page.setViewportSize({width,height:844});await page.locator('header .brand-logo').evaluate(e=>e.decode());await page.locator('footer .brand-logo').evaluate(e=>e.decode());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Public overflow at '+width);assert.ok((await page.locator('header .brand-logo').evaluate(e=>e.currentSrc)).includes(width<=600?'logo-header-compact.svg':'logo-header.svg'));console.log('Public brand and layout '+width+'px PASS');}
 assert.equal(await page.locator('a[href="tel:+919266835243"]').count()>0,true);
 assert.equal(await page.locator('footer a[href="/admin"]').count(),1);
