@@ -1,0 +1,97 @@
+{
+  "name": "The Loyal Dryclean",
+  "version": "1.0",
+  "colours": {
+    "ocean-blue": {
+      "hex": "#123B58",
+      "rgb": [
+        18,
+        59,
+        88
+      ],
+      "cmykPercent": [
+        93.3,
+        49.4,
+        11.0,
+        64.7
+      ]
+    },
+    "persimmon-orange": {
+      "hex": "#C34227",
+      "rgb": [
+        195,
+        66,
+        39
+      ],
+      "cmykPercent": [
+        0.0,
+        86.3,
+        93.3,
+        21.6
+      ]
+    },
+    "pure-white": {
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "cmykPercent": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "mist-blue": {
+      "hex": "#EAF4F7",
+      "rgb": [
+        234,
+        244,
+        247
+      ],
+      "cmykPercent": [
+        8.6,
+        3.9,
+        4.7,
+        0.0
+      ]
+    },
+    "soft-linen": {
+      "hex": "#F8F6F1",
+      "rgb": [
+        248,
+        246,
+        241
+      ],
+      "cmykPercent": [
+        3.9,
+        3.1,
+        6.3,
+        0.0
+      ]
+    },
+    "slate": {
+      "hex": "#50616C",
+      "rgb": [
+        80,
+        97,
+        108
+      ],
+      "cmykPercent": [
+        69.8,
+        47.5,
+        39.6,
+        34.5
+      ]
+    }
+  },
+  "printProfile": "FOGRA39L Coated",
+  "typography": {
+    "display": "Inter Display",
+    "body": "Inter",
+    "fallback": "system-ui, sans-serif",
+    "hindi": "Noto Sans Devanagari"
+  }
+}
