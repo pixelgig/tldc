@@ -1,0 +1,68 @@
+.garment-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-block: 0 18px;
+}
+.garment-shortcuts a, .basket-add {
+  color: #123b58;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.basket-add {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.basket {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(16px, 4vw, 32px);
+  margin-top: 24px;
+}
+.basket ol { list-style: none; margin: 0; padding: 0; }
+.basket ol li { padding-block: 12px; border-block-end: 1px solid var(--line); }
+.basket ol strong, .basket ol small { display: block; }
+.basket-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.basket-controls input { width: 110px; min-height: 44px; text-align: start; }
+.basket-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.basket-total { margin-block: 16px 4px; color: #123b58; font-size: 1.2rem; }
+.basket-feedback { min-height: 1.5em; }
+.basket-note { color: #50616c; }
+.tracking {
+  margin: 0;
+  padding: max(16px, 5vw);
+  font: 1rem/1.55 system-ui, sans-serif;
+  color: #123b58;
+  background: #f8f6f1;
+}
+.tracking main {
+  box-sizing: border-box;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: clamp(18px, 5vw, 40px);
+  border-radius: 16px;
+  background: white;
+}
+.tracking img { width: min(184px, 100%); height: auto; }
+.tracking h1 { margin-block: 24px 8px; }
+.tracking button {
+  border: 1px solid currentColor;
+  border-radius: 22px;
+  padding: 6px 14px;
+  min-height: 44px;
+  color: #123b58;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+.tracking button:disabled { opacity: .65; cursor: wait; }
+.tracking a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; }
+#tracking-language { float: right; }
+@media (max-width: 350px) { #tracking-language { float: none; margin-block-start: 8px; } }

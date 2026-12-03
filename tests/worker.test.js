@@ -1,9 +1,47 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {handle} from '../src/worker.js';import {authorize} from '../src/auth.js';import {apply,balance,paid,lineTotal,toPaise,toMilli,phone,csvCell,DomainError} from '../public/domain.js';
 import {adapter} from './sqlite-adapter.js';
+import {readFileSync} from 'node:fs';
+import {pagesFetch} from '../src/pages-entry.js';
 const at='2026-12-03T12:00:00.000Z';const op=(type,payload,base_revision,id=crypto.randomUUID())=>({id,type,payload,base_revision,at});
 const orderPayload=(extra={})=>({id:'order-1',customer:{id:'customer-1',name:'Test Customer',phone:'9876543210',address:'Example',care_notes:'Delicate'},items:[{id:'item-1',service_id:'sample-shirt',service_version:1,quantity_milli:3000,rate_paise:2500,notes:'Do not bleach'},{id:'item-2',service_id:'sample-wash',service_version:1,quantity_milli:1250,rate_paise:6000}],source:'phone',status:'booked',priority:'normal',garment_count:3,notes:'',pickup_at:null,due_at:'2026-12-05T12:00:00.000Z',discount_paise:500,delivery_fee_paise:1000,initial_payment_paise:3000,initial_method:'cash',initial_payment_id:'pay-1',...extra});
 const auth=async()=> 'owner@example.test';const url='https://register.example.test';
 function fixture(){const DB=adapter();const env={DB};const request=async(path,body,opts={})=>handle(new Request(url+path,{method:body?'POST':'GET',headers:body?{Origin:url,'Content-Type':'application/json',...opts.headers}:opts.headers,body:body?JSON.stringify(body):undefined}),env,{authenticate:opts.authenticate??auth});const snapshot=async()=>{const r=await request('/api/snapshot');assert.equal(r.status,200);return r.json();};return {DB,request,snapshot};}
+test('tracking links scope replies to status, expire, rotate and revoke', async () => {
+  const f = fixture();
+  f.DB.raw.exec(readFileSync(new URL('../migrations/0005_order_tracking.sql', import.meta.url), 'utf8'));
+  const create = {order_id:'order-1',action:'create'};
+  assert.equal((await f.request('/api/order-tracking', create, {authenticate:async()=>null})).status,401);
+  assert.equal((await f.request('/api/order-tracking', create, {headers:{Origin:'https://other.test'}})).status,403);
+  assert.equal((await f.request('/api/order-tracking', create)).status,404);
+  assert.equal((await f.request('/api/mutations',op('order.create',orderPayload(),0))).status,200);
+  const issue = async () => {
+    const response = await f.request('/api/order-tracking', create);
+    assert.equal(response.status,200,await response.clone().text());
+    const link = new URL((await response.json()).url);
+    assert.equal(link.pathname,'/track');
+    assert.match(link.hash,/^#[a-f0-9]{64}$/);
+    return link.hash.slice(1);
+  };
+  const lookup = (token, origin=url) => pagesFetch(new Request(url+'/tracking/status',{
+    method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({token})
+  }),{DB:f.DB});
+  const first = await issue();
+  const response = await lookup(first);
+  assert.equal(response.headers.get('Cache-Control'),'no-store');
+  assert.deepEqual(await response.json(),{status:'booked'});
+  assert.equal((await lookup(first,'https://other.test')).status,403);
+  assert.equal((await lookup('order-1')).status,404);
+  assert.equal((await f.request('/api/mutations',op('order.stage',{id:'order-1',version:1,status:'picked_up'},1))).status,200);
+  assert.deepEqual(await (await lookup(first)).json(),{status:'picked_up'});
+  const second = await issue();
+  assert.notEqual(first,second);
+  assert.equal((await lookup(first)).status,404);
+  f.DB.raw.exec('UPDATE order_tracking SET expires_at = 0');
+  assert.equal((await lookup(second)).status,404);
+  const third = await issue();
+  assert.equal((await f.request('/api/order-tracking',{...create,action:'revoke'})).status,200);
+  assert.equal((await lookup(third)).status,404);
+});
 test('money, Indian phones, fractional weight and CSV injection protection',()=>{assert.equal(toPaise('123.45'),12345);assert.throws(()=>toPaise('1.005'),DomainError);assert.equal(toMilli('1.255','kg'),1255);assert.throws(()=>toMilli('1.5','piece'));assert.equal(lineTotal(1255,100),126);assert.equal(phone('09876543210'),'+919876543210');assert.equal(phone('+91 92668 35243'),'+919266835243');assert.match(csvCell('=HYPERLINK("bad")'),/^"'/);});
 test('unauthenticated, cross-origin and unsupported routes are rejected',async()=>{const f=fixture();assert.equal((await f.request('/api/snapshot',undefined,{authenticate:async()=>null})).status,401);assert.equal((await f.request('/api/mutations',op('order.create',orderPayload(),0),{headers:{Origin:'https://evil.example'}})).status,403);assert.equal((await f.request('/api/unknown')).status,404);});
 test('order and initial payment commit atomically; retry is idempotent; stale conflict',async()=>{const f=fixture(),base=await f.snapshot();assert.equal(base.services.every(s=>s.rate_paise===null),true);const o=op('order.create',orderPayload(),0);const expected=apply(base,o);let res=await f.request('/api/mutations',o);assert.equal(res.status,200);assert.deepEqual(await res.json(),{revision:1,replayed:false});let state=await f.snapshot();for(const t of ['customers','orders','order_items','payments','status_history'])assert.deepEqual(state[t],expected[t]);assert.equal(state.orders[0].total_paise,15500);assert.equal(balance(state,state.orders[0]),12500);res=await f.request('/api/mutations',o);assert.equal((await res.json()).replayed,true);assert.equal((await f.snapshot()).orders.length,1);assert.equal((await f.request('/api/mutations',{...o,payload:{...o.payload,notes:'different'}})).status,409);assert.equal((await f.request('/api/mutations',op('order.create',orderPayload({id:'order-2'}),0))).status,409);});

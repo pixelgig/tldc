@@ -8,6 +8,7 @@ export default {
       fetch(assetRequest) {
         const url = new URL(assetRequest.url);
         if (url.pathname === '/customer.html') url.pathname = '/customer';
+        if (url.pathname === '/track.html') url.pathname = '/track';
         if (url.pathname === '/index.html') url.pathname = '/';
         return env.ASSETS.fetch(new Request(url, assetRequest));
       }

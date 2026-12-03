@@ -1,5 +1,6 @@
 import {TABLES,emptyState,changes,validateEnvelope,DomainError,phone} from '../public/domain.js';
 import {authorize} from './auth.js';
+import {ownerTracking} from './tracking.js';
 const HEADERS={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'};
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:HEADERS});
 const error=(code,message,status)=>json({error:code,message},status);
@@ -36,6 +37,7 @@ export async function handle(request,env,{authenticate=authorize}={}){const url=
  if(!await authenticate(request,env))return error('unauthorized','Sign in to the owner register',401);
  if(!env.DB)return error('configuration','Database not configured',503);
  try{
+  if(request.method==='POST'&&url.pathname==='/api/order-tracking')return await ownerTracking(request,env.DB);
   if(request.method==='GET'&&url.pathname==='/api/session'){const m=await first(env.DB,'SELECT revision FROM meta WHERE id=1');return json({authenticated:true,schema_version:1,revision:m.revision});}
   if(request.method==='GET'&&url.pathname==='/api/snapshot')return json(await snapshot(env.DB));
   if(request.method==='POST'&&url.pathname==='/api/mutations'){
