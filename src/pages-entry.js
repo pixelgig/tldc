@@ -1,6 +1,6 @@
 import {handle} from './worker.js';
 import {ownerAuthorize,accountRoute} from './account.js';
-const AUTH=new Set(['/api/login','/api/logout','/api/account']);
+const AUTH=new Set(['/api/login','/api/logout','/api/account','/api/setup']);
 const headers={'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"};
 export async function pagesFetch(req,env,assets=env.ASSETS){const u=new URL(req.url);if(AUTH.has(u.pathname))return accountRoute(req,env);if(u.pathname.startsWith('/api/'))return handle(req,env,{authenticate:ownerAuthorize});if(u.pathname==='/admin')return Response.redirect(new URL('/admin/',u),308);if(u.pathname==='/')return assets.fetch(new Request(new URL('/customer.html',u),req));if(u.pathname.startsWith('/admin/')){const path=u.pathname.slice(6)||'/';const mapped=new URL(path==='/'?'/index.html':path,u);return handle(new Request(mapped,req),{DB:env.DB,ASSETS:assets},{authenticate:ownerAuthorize});}if(u.pathname==='/customer.css')return assets.fetch(req);return new Response('Not found',{status:404,headers});}
 export default {fetch(request,env){return pagesFetch(request,env);}};
