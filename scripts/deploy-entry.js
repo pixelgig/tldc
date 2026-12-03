@@ -1,0 +1,4 @@
+import {handle} from './src/worker.js';
+import {authorize} from './src/auth.js';
+import {assets} from './embedded-assets.js';
+export default {async fetch(request,env){const u=new URL(request.url);if(!u.pathname.startsWith('/api/')&&!await authorize(request,env))return new Response('Private register — sign in through Cloudflare Access.',{status:401,headers:{'Cache-Control':'no-store','Content-Type':'text/plain'}});const ASSETS={fetch:async r=>{const p=new URL(r.url).pathname;const a=assets[p==='/'?'/index.html':p];if(!a)return new Response('Not found',{status:404});return new Response(r.method==='HEAD'?null:a.body,{headers:{'Content-Type':a.type,'Cache-Control':'private, no-cache'}})}};return handle(request,{DB:env.DB,ACCESS_TEAM_DOMAIN:env.ACCESS_TEAM_DOMAIN,ACCESS_AUD:env.ACCESS_AUD,OWNER_EMAIL:env.OWNER_EMAIL,ASSETS});}};
