@@ -20,6 +20,15 @@ export async function accountRoute(req,env){const p=new URL(req.url).pathname;if
  if(p==='/api/account'&&req.method==='GET'){const a=await ownerSession(req,env);return a?json({username:a.username,email:a.email}):fail('Sign in required',401);}
  if(req.method!=='POST')return fail('Not found',404);
  let b;try{b=await body(req);}catch{return fail('Invalid request',400);}
+ if(p==='/api/setup'){
+  if(typeof b.setup_code!=='string'||!/^[a-f0-9]{64}$/.test(b.setup_code)||typeof b.password!=='string'||b.password.length<12||b.password.length>128)return fail('Invalid setup details');
+  const h=await hash(b.setup_code),t=now();
+  const setup=await stmt(db,'SELECT username FROM owner_bootstrap WHERE id=1 AND token_hash=? AND expires_at>? AND NOT EXISTS(SELECT 1 FROM owner_accounts)',h,t).first();
+  if(!setup)return fail('Setup code invalid, expired or already used',403);
+  const salt=random(24),ph=await derive(b.password,salt);
+  const result=await db.batch([stmt(db,'INSERT INTO owner_accounts(username,salt,password_hash,updated_at) SELECT username,?,?,? FROM owner_bootstrap WHERE id=1 AND token_hash=? AND expires_at>? AND NOT EXISTS(SELECT 1 FROM owner_accounts)',salt,ph,t,h,t),stmt(db,'DELETE FROM owner_bootstrap WHERE id=1 AND token_hash=? AND EXISTS(SELECT 1 FROM owner_accounts)',h)]);
+  return result[0].meta?.changes===1?json({ok:true}):fail('Setup already completed',409);
+ }
  if(p==='/api/login'){
   if(typeof b.username!=='string'||typeof b.password!=='string'||b.username.length>64||b.password.length>128)return fail('Invalid login',400);
   const username=b.username.trim().toLowerCase();const a=await stmt(db,'SELECT * FROM owner_accounts WHERE username=?',username).first();
