@@ -33,3 +33,24 @@ R-35: run build and regression tests plus browser click-through; never claim ful
 R-40: no new image assets, no external scripts/fonts/analytics, no claimed Core Web Vitals. Verify mobile layout before promotion.
 Purpose gates and dials: decisions documented above; no glass, glow, looping motion, decorative badge, feature grid or fake metrics.
 Keep main and the production Pages deployment unchanged unless release gates are verified.
+
+## Verification evidence (2026-12-03)
+
+Runtime candidate commit: 410cfc2991c887032e7504ef7d8ee6ecd71241e0.
+GitHub Actions run: https://github.com/pixelgig/tldc/actions/runs/47147679741
+Preview: https://bebefab1.tldc.pages.dev/ (isolated preview, no D1 binding).
+Cloudflare confirms preview deployment success. Production canonical deployment remained dbc4121a-0a41-4c8e-8ad5-6d133add2e56.
+
+- PASS: 13 Node tests, 0 failures; Pages build passed.
+- PASS: Chromium smoke test completed; no uncaught page errors.
+- PASS: no document overflow on public EN/HI at 320, 360, 390, 768 and 1280 px.
+- PASS: navigation to rate card, enquiries and shop location; 26 service rows, two saree variants, five weight-based laundry entries; empty search state; clear/reset; Hindi search.
+- PASS: all three WhatsApp draft types generate encoded URL with entered text and explicit unsent state; editing invalidates stale draft. No real messages or calls sent.
+- PASS: admin login renders, unauthenticated snapshot rejected with 401; demo new order and bill estimate, caller lookup, five navigation destinations, Escape closes order detail, Hindi toggle; no overflow in exercised admin views.
+- PASS: 23 independent source/simulated DOM checks; representative measured contrast ratios range from 6.20:1 to 13.58:1. This is not a complete contrast audit across all states.
+- PASS: no generated hero asset, no third-party scripts/fonts, no fabricated performance scores or reviews. Real-user Core Web Vitals not measured.
+- LIMITATION: first CI browser install failed due to outdated Playwright/runner compatibility; second run passed on Ubuntu 24.04 and Playwright 1.65.2.
+- LIMITATION: npm reported 3 high-severity dependency advisories during dev-tool installation. Exact affected packages and remediation have not been verified; no production client dependency was introduced.
+- NOT VERIFIED: live authenticated owner account, password/email workflow, all individual admin controls and states, actual Android/WhatsApp handoff, complete keyboard/focus and accessibility audit.
+
+R-35 and full C-4 delivery gate remain incomplete. Do not claim a clean Anti-Slop delivery gate or promote the full candidate to production based on these smoke tests alone. The preview is for testing only.
