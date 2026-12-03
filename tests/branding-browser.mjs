@@ -13,6 +13,38 @@ await page.goto(base+'/');await page.locator('#tools').waitFor();assert.equal(aw
 for(const width of [320,390,600,768,900,1440]){await page.setViewportSize({width,height:844});await page.locator('header .brand-logo').evaluate(e=>e.decode());await page.locator('footer .brand-logo').evaluate(e=>e.decode());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Public overflow at '+width);assert.ok((await page.locator('header .brand-logo').evaluate(e=>e.currentSrc)).includes(width<=600?'logo-header-compact.svg':'logo-header.svg'));console.log('Public brand and layout '+width+'px PASS');}
 assert.equal(await page.locator('a[href="tel:+919266835243"]').count()>0,true);
 assert.equal(await page.locator('footer a[href="/admin"]').count(),1);
+await page.setViewportSize({width:390,height:844});
+for (const language of ['en','hi']) {
+  if (language === 'hi') await page.locator('#language').click();
+  await page.locator('.quick-links [data-filter="all"]').click();
+  await page.locator('#search').fill('sari');
+  assert.equal(await page.locator('.rate-row:visible').count(),2);
+  await page.locator('[data-filter="occasion"]').click();
+  assert.equal(await page.locator('.rate-row:visible').count(),5);
+  await page.locator('[data-filter="blankets"]').click();
+  assert.equal(await page.locator('.rate-row:visible').count(),4);
+  await page.locator('[data-name="Blanket S/D"] button').click();
+  assert.match(await page.locator('#detail').inputValue(),/349/);
+  await page.locator('#area').fill('New Ashok Nagar');
+  await page.locator('#request-form button[type=submit]').click();
+  const message = await page.locator('#draft-text').inputValue();
+  assert.match(message,/349/);
+  assert.match(message,/New Ashok Nagar/);
+  await page.locator('#draft-text').fill(message + ' 2');
+  const url = new URL(await page.locator('#draft-link').getAttribute('href'));
+  assert.equal(url.searchParams.get('text'),message + ' 2');
+  await page.locator('#area').fill('Other locality');
+  assert.equal(await page.locator('#draft').isHidden(),true);
+  await page.locator('.quick-links [data-filter="all"]').click();
+  await page.locator('[data-name="Shoes spa"] button').click();
+  assert.equal(await page.locator('#request-type').inputValue(),'quote');
+  assert.equal(await page.locator('#area-field').isHidden(),true);
+  await page.locator('#pickup-shortcut').click();
+  assert.equal(await page.locator('#request-type').inputValue(),'pickup');
+  assert.equal(await page.locator('#detail').inputValue(),'');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+}
+console.log('English/Hindi garment filters, pickup locality, editable WhatsApp draft and shoe quote PASS');
 await page.goto(base+'/admin/');await page.locator('form[data-form=login]').waitFor();await page.locator('header .brand img').evaluate(e=>e.decode());const m=await (await page.request.get(base+'/admin/manifest.webmanifest')).json();assert.equal(m.scope,'./');for(const i of m.icons){const r=await page.request.get(base+'/admin/'+i.src);assert.equal(r.status(),200);assert.ok(r.headers()['content-type'].startsWith(i.type));}
 for(const p of ['/favicon.svg','/favicon.ico','/apple-touch-icon.png','/admin/assets/brand/logo-thermal.svg'])assert.equal((await page.request.get(base+p)).status(),200);
 assert.equal((await page.request.get(base+'/api/snapshot')).status(),401);
