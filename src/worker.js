@@ -33,7 +33,7 @@ async function mutate(db,op){validateEnvelope(op);const hash=await digest(op);co
 }
 export async function handle(request,env,{authenticate=authorize}={}){const url=new URL(request.url);if(!url.pathname.startsWith('/api/')){
  if(!env.ASSETS)return new Response('Not found',{status:404});const asset=await env.ASSETS.fetch(request);const headers=new Headers(asset.headers);headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");headers.set('X-Content-Type-Options','nosniff');headers.set('Referrer-Policy','no-referrer');headers.set('X-Frame-Options','DENY');headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=()');return new Response(asset.body,{status:asset.status,headers});}
- if(!await authenticate(request,env))return error('unauthorized','Sign in through Cloudflare Access',401);
+ if(!await authenticate(request,env))return error('unauthorized','Sign in to the owner register',401);
  if(!env.DB)return error('configuration','Database not configured',503);
  try{
   if(request.method==='GET'&&url.pathname==='/api/session'){const m=await first(env.DB,'SELECT revision FROM meta WHERE id=1');return json({authenticated:true,schema_version:1,revision:m.revision});}
