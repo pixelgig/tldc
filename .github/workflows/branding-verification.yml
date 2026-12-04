@@ -1,7 +1,7 @@
 name: Branding integration verification
 on:
   push:
-    branches: [branding-v1]
+    branches: [branding-v1, branding-illustrated]
   workflow_dispatch:
 permissions:
   contents: read

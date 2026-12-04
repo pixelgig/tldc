@@ -1,97 +1,147 @@
 {
   "name": "The Loyal Dryclean",
-  "version": "1.0",
-  "colours": {
-    "ocean-blue": {
+  "edition": "illustrated-v1.0",
+  "palette": {
+    "Ocean blue": {
       "hex": "#123B58",
       "rgb": [
         18,
         59,
         88
       ],
-      "cmykPercent": [
+      "cmyk": [
         93.3,
         49.4,
         11.0,
         64.7
-      ]
+      ],
+      "role": "brand"
     },
-    "persimmon-orange": {
+    "Persimmon orange": {
       "hex": "#C34227",
       "rgb": [
         195,
         66,
         39
       ],
-      "cmykPercent": [
+      "cmyk": [
         0.0,
         86.3,
         93.3,
         21.6
-      ]
+      ],
+      "role": "brand"
     },
-    "pure-white": {
+    "Pure white": {
       "hex": "#FFFFFF",
       "rgb": [
         255,
         255,
         255
       ],
-      "cmykPercent": [
+      "cmyk": [
         0.0,
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "role": "brand"
     },
-    "mist-blue": {
+    "Mist blue": {
       "hex": "#EAF4F7",
       "rgb": [
         234,
         244,
         247
       ],
-      "cmykPercent": [
+      "cmyk": [
         8.6,
         3.9,
         4.7,
         0.0
-      ]
+      ],
+      "role": "brand"
     },
-    "soft-linen": {
+    "Soft linen": {
       "hex": "#F8F6F1",
       "rgb": [
         248,
         246,
         241
       ],
-      "cmykPercent": [
+      "cmyk": [
         3.9,
         3.1,
         6.3,
         0.0
-      ]
+      ],
+      "role": "brand"
     },
-    "slate": {
+    "Slate": {
       "hex": "#50616C",
       "rgb": [
         80,
         97,
         108
       ],
-      "cmykPercent": [
+      "cmyk": [
         69.8,
         47.5,
         39.6,
         34.5
-      ]
+      ],
+      "role": "brand"
+    },
+    "Illustration water": {
+      "hex": "#A8C3D1",
+      "rgb": [
+        168,
+        195,
+        209
+      ],
+      "cmyk": [
+        39.6,
+        15.7,
+        14.5,
+        0.4
+      ],
+      "role": "illustration-only"
+    },
+    "Illustration skin": {
+      "hex": "#F0C3A6",
+      "rgb": [
+        240,
+        195,
+        166
+      ],
+      "cmyk": [
+        5.9,
+        29.4,
+        36.9,
+        0.0
+      ],
+      "role": "illustration-only"
+    },
+    "Illustration deep shadow": {
+      "hex": "#193244",
+      "rgb": [
+        25,
+        50,
+        68
+      ],
+      "cmyk": [
+        90.6,
+        45.5,
+        14.1,
+        80.0
+      ],
+      "role": "illustration-only"
     }
   },
-  "printProfile": "FOGRA39L Coated",
+  "icc": "FOGRA39L coated",
   "typography": {
-    "display": "Inter Display",
-    "body": "Inter",
-    "fallback": "system-ui, sans-serif",
-    "hindi": "Noto Sans Devanagari"
+    "heading": "Inter",
+    "descriptor": "Noto Sans Condensed Bold",
+    "title": "custom outlined"
   }
 }

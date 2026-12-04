@@ -1,167 +1,212 @@
 [
   {
     "path": "public/assets/brand/logo-header.svg",
-    "sha256": "3ad33fc1e65cec6f1e4e66d6c48165ba7c539861e624a17a0ce8af6d663e25d7",
-    "bytes": 8633
+    "source": "04-Website-Assets/svg/logo-header.svg",
+    "bytes": 42132,
+    "sha256": "76a1ae11175a1de9df2fdfd1dc173b702b01fac90ba01de4bac7aaefbc06ef63"
   },
   {
     "path": "public/assets/brand/logo-header-compact.svg",
-    "sha256": "02f6a250fa0cde39a858571d3b7a98fd01b2af57cc72e7c9d266b4cf9c96bfd7",
-    "bytes": 4830
+    "source": "04-Website-Assets/svg/logo-header-compact.svg",
+    "bytes": 38151,
+    "sha256": "08ffd3e068f6883a93ce0df69104ca6999d379a5a216328f59b848fc545944d6"
   },
   {
     "path": "public/assets/brand/logo-footer.svg",
-    "sha256": "02f6a250fa0cde39a858571d3b7a98fd01b2af57cc72e7c9d266b4cf9c96bfd7",
-    "bytes": 4830
+    "source": "04-Website-Assets/svg/logo-footer.svg",
+    "bytes": 42132,
+    "sha256": "76a1ae11175a1de9df2fdfd1dc173b702b01fac90ba01de4bac7aaefbc06ef63"
   },
   {
     "path": "public/assets/brand/logo-primary.svg",
-    "sha256": "9e013379ce6ad04eedaabe50c61e4cce938e422ae3b9f5181ac47c2a535f374a",
-    "bytes": 15722
+    "source": "04-Website-Assets/svg/logo-primary.svg",
+    "bytes": 57680,
+    "sha256": "9f0b26a86a771f2e3ebba700fc82d8b0716bbc83958660302d7dd8d8280216da"
   },
   {
     "path": "public/assets/brand/logo-mark.svg",
-    "sha256": "e80013432ad2263865fe4003f0503490c19d89e3f96e77ab1e681d75e9951b9c",
-    "bytes": 1216
+    "source": "04-Website-Assets/svg/logo-mark.svg",
+    "bytes": 33963,
+    "sha256": "3c0c79904525762f4e139e0c8fba71d5ce3bdf5af89de491380545a25698e5bd"
   },
   {
     "path": "public/assets/brand/logo-white.svg",
-    "sha256": "254d7fcbb8b3e5ee9120f99dc266e108e046e2aa5688b6ca5f710add8fa4ce55",
-    "bytes": 8633
+    "source": "04-Website-Assets/svg/logo-white.svg",
+    "bytes": 54320,
+    "sha256": "228557eba4c8a5e5977ce55fa8d27bdf03cfb9bf20d23c3d9fd86b2364c8e685"
   },
   {
     "path": "public/assets/brand/logo-thermal.svg",
-    "sha256": "fa6da0db79d6c8fc8ab8ed7b296cda39963da58a1be5db389e71722db21883d3",
-    "bytes": 4830
+    "source": "08-Print-Production/thermal/logo-thermal.svg",
+    "bytes": 24189,
+    "sha256": "7cabc9a89461fedee9706e11e16c65d993702de96951a2cd0e846e7b519e2bb4"
   },
   {
     "path": "public/favicon.svg",
-    "sha256": "372aede3ae318bf878defeaec9701676ede7b5b6efa2c23d394cfcc414da42fa",
-    "bytes": 1095
+    "source": "05-Favicon-Pack/favicon.svg",
+    "bytes": 715,
+    "sha256": "d2d3f2fc89b0645ed6b35f15237b442dfed332910ae4391f860b40e910a5ebb8"
   },
   {
     "path": "public/favicon.ico",
-    "sha256": "9766b9d3b41585ea0f3f00f7cb70d685dbdfa73c64e38e274705849667a4412d",
-    "bytes": 13352
+    "source": "05-Favicon-Pack/favicon.ico",
+    "bytes": 34219,
+    "sha256": "3f2866d0771f1d57160aebeac8df825e3b7bf18701c0300f7223df39d9977f24"
   },
   {
     "path": "public/apple-touch-icon.png",
-    "sha256": "a5637507fe0929250a3c46be164cf5f6861e36a2a53211e31900ce4094d933e8",
-    "bytes": 5369
-  },
-  {
-    "path": "public/icon.svg",
-    "sha256": "1eb5cc6664468950a8be2b3d868dad89b7b87002a500cda533cd9bc66162eacf",
-    "bytes": 1345
-  },
-  {
-    "path": "public/customer-icon.svg",
-    "sha256": "372aede3ae318bf878defeaec9701676ede7b5b6efa2c23d394cfcc414da42fa",
-    "bytes": 1095
-  },
-  {
-    "path": "public/icon-maskable.svg",
-    "sha256": "f29d1adff636f7201095222eedec2ad8dfc328246057ae1efcdca85585339318",
-    "bytes": 1346
-  },
-  {
-    "path": "public/icon-monochrome.svg",
-    "sha256": "fce3b8677974e2b86a2c7f09d4f41b37939e908f8cffd13318bf6f4ee4f127f6",
-    "bytes": 1278
-  },
-  {
-    "path": "public/icon-192.png",
-    "sha256": "5ccf94288e2e57b33efcf793af67ed7cd3b182303e810662600fc2bfcbba5a09",
-    "bytes": 5822
-  },
-  {
-    "path": "public/icon-512.png",
-    "sha256": "4590f6fac1cb925fd5af5624e6500170559b4f9ea28617e295906515033d8f90",
-    "bytes": 16238
-  },
-  {
-    "path": "public/icon-maskable-192.png",
-    "sha256": "4d161a54f1e8f042ac3f1b8c2d86c3fd25f7bc618f1db44cb86ca711d2635c5a",
-    "bytes": 5059
-  },
-  {
-    "path": "public/icon-maskable-512.png",
-    "sha256": "73e8547902f2243f73762a4a96bdf1947ed3199254acc45ffa1fbf1070a6b949",
-    "bytes": 14445
-  },
-  {
-    "path": "public/icon-monochrome-192.png",
-    "sha256": "d438674e466dc5f71dcb8d722667ff05e86dfe17a79bf8668f20367e16c8c4bc",
-    "bytes": 3135
-  },
-  {
-    "path": "public/icon-monochrome-512.png",
-    "sha256": "cfa018b710891cd96e672ceb1421aaa2f8d785c823f8823cdb0f299b1ea4b812",
-    "bytes": 10130
+    "source": "05-Favicon-Pack/apple-touch-icon.png",
+    "bytes": 5709,
+    "sha256": "b61dabc242f079e362507ef910658376c275db3d040a92444a7e6b7ec218479b"
   },
   {
     "path": "public/favicon-16x16.png",
-    "sha256": "cf34cadbe7f8122378d671bb62ec8a04a244d4dcfcfa0d2611dce3f4ebf16a34",
-    "bytes": 545
+    "source": "05-Favicon-Pack/favicon-16x16.png",
+    "bytes": 548,
+    "sha256": "b5ab977fdd437b2f8091ec8e8c334c69e57df1a06c4898447a70054100b93548"
   },
   {
     "path": "public/favicon-32x32.png",
-    "sha256": "c8aab16ac5e71277176a699c7e80fe63bf6a3c6c9f77cae66414eb452376c52d",
-    "bytes": 1143
+    "source": "05-Favicon-Pack/favicon-32x32.png",
+    "bytes": 1195,
+    "sha256": "8b6e7c8be09e7942898055fec983b564499bb0d62169dcae35ffb55f59b96882"
   },
   {
     "path": "public/favicon-48x48.png",
-    "sha256": "093d46cbadfbdd558ec4fb0a5fe57b11e2fa978ad4a7e685c2bb1a7b5d3dd367",
-    "bytes": 1636
+    "source": "05-Favicon-Pack/favicon-48x48.png",
+    "bytes": 1909,
+    "sha256": "d29c1c3afc6bbf3db6ad50f10d483b9016043114d3b10c3a54d827b0fa6c80c5"
   },
   {
     "path": "public/favicon-64x64.png",
-    "sha256": "1cfcd2a01c71052f707de9f37d4394f76852589c261db841b89b1ec2fb678e47",
-    "bytes": 2192
+    "source": "05-Favicon-Pack/favicon-64x64.png",
+    "bytes": 2503,
+    "sha256": "5e94e214e54778998de38368f9e4ff223be6d1db3a2587e2e2e455164b1660f5"
   },
   {
     "path": "public/favicon-96x96.png",
-    "sha256": "d03de2023515cb7c7bc3613c55ed514e8d0fcc014e9b36848874063e48d90024",
-    "bytes": 3271
+    "source": "05-Favicon-Pack/favicon-96x96.png",
+    "bytes": 3818,
+    "sha256": "001c3b46c5c466e7b4d47be295f6ecf664da68c3a0cd172d6299ce67f9815876"
+  },
+  {
+    "path": "public/customer-icon.svg",
+    "source": "05-Favicon-Pack/favicon.svg",
+    "bytes": 715,
+    "sha256": "d2d3f2fc89b0645ed6b35f15237b442dfed332910ae4391f860b40e910a5ebb8"
+  },
+  {
+    "path": "public/icon.svg",
+    "source": "06-PWA-App-Icons/icon-standard.svg",
+    "bytes": 34118,
+    "sha256": "7b28c083879f8cb40897b81b524dc4458a514981eb540df112f99066d7b00303"
+  },
+  {
+    "path": "public/icon-maskable.svg",
+    "source": "06-PWA-App-Icons/icon-maskable.svg",
+    "bytes": 34117,
+    "sha256": "e2e78c4acb6dafc38e0a4ee74b071b8efde5a8af4aabf05a3ca9de91fa3742fb"
+  },
+  {
+    "path": "public/icon-monochrome.svg",
+    "source": "06-PWA-App-Icons/icon-monochrome.svg",
+    "bytes": 2034,
+    "sha256": "9e58bbef802e1b3f2395d00e1ba97d2f29819884881573e6e0bf431d323b0c69"
+  },
+  {
+    "path": "public/icon-192.png",
+    "source": "06-PWA-App-Icons/standard/icon-192.png",
+    "bytes": 13700,
+    "sha256": "6e897e0c701cb394d2a8379d01d45d401bf55f63cb7e28724703ba6d94a6e071"
+  },
+  {
+    "path": "public/icon-512.png",
+    "source": "06-PWA-App-Icons/standard/icon-512.png",
+    "bytes": 43814,
+    "sha256": "f79e09557bb079bb897792cd19e37a5647c378e05357f8bd8f0bb91b36668d5c"
+  },
+  {
+    "path": "public/icon-maskable-192.png",
+    "source": "06-PWA-App-Icons/maskable/icon-maskable-192.png",
+    "bytes": 11646,
+    "sha256": "c89ce06dc14854ee33287f6840a550144e3e556d3561476c98517b35f53e5896"
+  },
+  {
+    "path": "public/icon-maskable-512.png",
+    "source": "06-PWA-App-Icons/maskable/icon-maskable-512.png",
+    "bytes": 37897,
+    "sha256": "8681085984bc0d5101db1c15265f561abe997f55bc40785b5ecfce4652a73044"
+  },
+  {
+    "path": "public/icon-monochrome-192.png",
+    "source": "06-PWA-App-Icons/monochrome/icon-monochrome-192.png",
+    "bytes": 3753,
+    "sha256": "73aa82104a5fab2559ed58705bb720a35032fa84cea881673f7644088d60eba5"
+  },
+  {
+    "path": "public/icon-monochrome-512.png",
+    "source": "06-PWA-App-Icons/monochrome/icon-monochrome-512.png",
+    "bytes": 10656,
+    "sha256": "4e1d38267efc947b68780d716e5b05c52dffe2330ff3ab6413fcd7ebe85e3fb9"
   },
   {
     "path": "docs/branding/brand-guidelines.md",
-    "sha256": "07378c0607e70902ebe0fe987857bde0153e4e37fe32c35c9b1053c6e9b52e5b",
-    "bytes": 7742
+    "source": "09-Brand-Guidelines/brand-guidelines.md",
+    "bytes": 6225,
+    "sha256": "23e8653dcb61412e3863470db3dc1a89a976bcc0c0348cab008adabfb06bb6b4"
   },
   {
     "path": "docs/branding/brand-tokens.json",
-    "sha256": "ff609e122742189e9ada4aeaed25b25757601a1ea4a829edd968da93bafc2805",
-    "bytes": 1437
+    "source": "09-Brand-Guidelines/brand-tokens.json",
+    "bytes": 2212,
+    "sha256": "46f4a3e017888af0dede0d7e6538559aa4b98bba68c7befc9a35fa1f686b169a"
   },
   {
     "path": "docs/branding/colour-tokens.css",
-    "sha256": "b5deaf546833338e42f3911aa87f43015c628b2e990bf03839ff724aa05fa88f",
-    "bytes": 190
+    "source": "09-Brand-Guidelines/colour-tokens.css",
+    "bytes": 190,
+    "sha256": "b5deaf546833338e42f3911aa87f43015c628b2e990bf03839ff724aa05fa88f"
   },
   {
     "path": "docs/branding/typography.md",
-    "sha256": "4330f79b93a795beae2535451a0f8f0539f1dfd719b49f875eeb8a3982d715ec",
-    "bytes": 552
+    "source": "09-Brand-Guidelines/typography.md",
+    "bytes": 267,
+    "sha256": "973ce752c3cee9f60affb90ee74c4da3422bc41b372988435559d87a582ec5d7"
   },
   {
     "path": "docs/branding/LICENSE-NOTES.md",
-    "sha256": "a151564c825c32ff4c9660929264699e0b2850c03b9ad3d557cdf09f5b52f69c",
-    "bytes": 795
+    "source": "LICENSE-NOTES.md",
+    "bytes": 217,
+    "sha256": "b6c3362a782a1abd4ff37dba58c27edf3a1bca45fa14afb2bd8c0509eaffdf14"
   },
   {
     "path": "docs/branding/QUALITY-CONTROL.md",
-    "sha256": "7263089b83332cd953219155b6d912bf72eaa86fc0f789e1db10a1f8c5b1f5a0",
-    "bytes": 4203
+    "source": "QUALITY-CONTROL.md",
+    "bytes": 576,
+    "sha256": "edcc260901418d5f308234eb218ceb3721d36fe7019c4ab282b3bf19c7de2201"
   },
   {
     "path": "docs/branding/website-integration.md",
-    "sha256": "aa94afe3e0414f02c2cfe7d4571c7a2fdfd4182a42d575f8d2d970ab091a13e5",
-    "bytes": 3266
+    "source": "12-Developer-Integration/website-integration.md",
+    "bytes": 1448,
+    "sha256": "4397898360518562fea1d8623106b479729b89910ecc99d16d353bb63b77a892"
   },
   {
     "path": "branding/logo-master.svg",
-    "sha256": "9e013379ce6ad04eedaabe50c61e4cce938e422ae3b9f5181ac47c2a535f374a",
-    "bytes": 15722
+    "source": "01-Master-Logo/logo-master.svg",
+    "bytes": 57680,
+    "sha256": "9f0b26a86a771f2e3ebba700fc82d8b0716bbc83958660302d7dd8d8280216da"
+  },
+  {
+    "path": "android/app/src/main/res/drawable-nodpi/tldc_mark.png",
+    "source": "06-PWA-App-Icons/standard/icon-512.png",
+    "bytes": 43814,
+    "sha256": "f79e09557bb079bb897792cd19e37a5647c378e05357f8bd8f0bb91b36668d5c"
+  },
+  {
+    "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "source": "06-PWA-App-Icons/standard/icon-192.png",
+    "bytes": 13700,
+    "sha256": "6e897e0c701cb394d2a8379d01d45d401bf55f63cb7e28724703ba6d94a6e071"
   }
 ]

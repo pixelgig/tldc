@@ -1,123 +1,50 @@
-# The Loyal Dryclean — Brand identity guidelines
+# The Loyal Dryclean | Illustrated brand identity v1.0
 
-**Version 1.0 | 3 December 2026**
+## 01 / Brand and approved identity
 
-![Master logo](../01-Master-Logo/logo-master-1024.png)
+The Loyal Dryclean (TLDC) is a neighbourhood garment-care business in New Ashok Nagar, Delhi. Its identity conveys professional care, cleanliness, trust and an approachable valet service. Official business name: The Loyal Dryclean. Visible stylized logo: THE LOYAL / DRY CLEAN / LAUNDRY & DRY CLEANING, as in the supplied artwork. Tagline: Good care for the clothes you love. This illustrated edition supersedes the L-and-hanger concept for this package only. The approved source contains a washer, basket, foam, bubbles, wave and valet; these are preserved, not added as generic clip art. The raster reference was segmented and traced as editable paths, with smoothing and outlined replacement typography for the secondary lines. The result is an approximation, not the original vector art. Review the small illustrated features before high-cost printing.
 
-## 01 / Identity foundation
+## 02 / Logo construction and proportions
 
-### Brand introduction
+The canonical master uses a 1390 x 680 viewBox. Emblem, valet, angular title, DRY CLEAN and descriptor occupy separate groups. The angular lettering is traced from the artwork. Secondary typography uses outlined Noto Sans Condensed Bold; Inter Display is used for tagline, TLDC lettermark and supporting typography. The full-colour mascot lockup is intended for larger formats. A no-mascot horizontal variant, compact version, stacked variant, standalone emblem and wordmark reuse the same paths. The small washer/wave mark deliberately removes fine details; it is not a separate primary logo.
 
-The Loyal Dryclean (TLDC) is a neighbourhood laundry, dry cleaning and garment-care business in New Ashok Nagar, Delhi. Brand descriptor: Laundry & Dry Cleaning. Tagline: Good care for the clothes you love.
+## 03 / Clear space and minimum sizes
 
-### Personality and values
+Reserve clear space x equal to 10% of the emblem height around the visible artwork. Keep backgrounds plain. Suggested starting minimums (not physical production certification): full mascot lockup 400 px digital / 90 mm print; horizontal no-mascot 240 px / 60 mm; compact 180 px / 45 mm; detailed emblem 96 px / 25 mm; small mark 16 px / 12 mm; simplified embroidery 30 mm or larger. Inspect at actual size and enlarge if detail closes up. At 16 px, use favicon.svg, not the full logo. Do not stretch or rotate.
 
-Trustworthy, clean, attentive, approachable and professional. Ocean blue expresses reliability; persimmon orange adds warmth. The mark is intentionally free of clip art and decorative effects.
+## 04 / Colour and typography
 
-### Approved artwork
+Six locked brand colours are the identity palette. Three illustration-only accents are used to preserve the approved valet skin tone, water and suit shading. Do not use them as new brand accents. All HEX/RGB values use sRGB. CMYK values are profile-dependent; LittleCMS relative colorimetric conversions are documented below using FOGRA39L coated. CMYK PDF contains a named output intent but is not PDF/X certified. Obtain a physical proof on the actual substrate. Noto Sans and Inter are distributed under SIL Open Font License 1.1; obtain fonts from official distributors. Font files are not supplied. The custom angular title remains vector paths, not an installable font.
 
-The supplied raster board is the definitive visual reference. This master is a vector reconstruction using hand-drawn cubic paths and fitted Inter Display type. No original editable file was supplied. Approve the reconstruction before permanent applications.
+## 05 / Usage and reproduction
 
-## 02 / Construction and proportions
+Use full colour on white, mist blue or soft linen. White reversed monochrome on ocean blue; use black or ocean-blue single ink for economical print. Full-colour artwork has intentionally white areas inside the illustration and transparent outer background. Use simplified symbol for stamping, embroidery and tiny thermal outputs; test on actual hardware and fabric. A thermal 1-bit raster and vector references are provided. Embroidery reference is not a digitized DST. Do not recolour, add gradients/shadows, outline the whole mark, invent claims, put the full lockup inside a tiny avatar or crowd the clear space. Correct examples: white field + full colour; ocean field + white; plain black stamp. Incorrect: stretched or low-contrast on busy backgrounds.
 
-### Symbol geometry
+## 06 / Web, app and social implementation
 
-The hanger is two orange shapes, the forward-leaning L is one ocean-blue shape, and the two fabric waves are separate orange and ocean-blue shapes. The intervening negative spaces are transparent. Preserve all curves and proportions. The small symbol omits the middle wave to reduce crowding.
+Use logo-header.svg for desktop, logo-header-compact.svg for mobile, and logo-footer.svg or logo-white.svg as appropriate. Suggested widths: desktop 260-320 px; mobile 180-220 px; footer 220-300 px. Preserve aspect ratio and accessible alt text. The public favicon and owner PWA manifest are separate. Maskable artwork uses a 60% square-width fit and is within the W3C central 40%-radius circle. Android adaptive foreground uses a 43% fit in the 108-unit viewport; verify native launcher rendering before release. Standard square and circular preview social assets share the same artwork. Upload the square image; circular preview is for crop inspection. YouTube banner uses a central 1400 x 335 content region on 2560 x 1440. Other covers are candidate dimensions, not verified platform specifications. No account or live site has been modified.
 
-### Wordmark and lockup
+## 07 / Asset selection and rights
 
-The canonical horizontal canvas is 900 x 310. Wordmark width is 550 units; symbol artwork occupies approximately 252 x 245 units. A thin vertical divider separates symbol and text. The two stacked word lines use matching fitted widths. Descriptor and tagline remain separate groups.
+Use outlined SVG for web, PDF/EPS for scalable print, transparent PNG for apps and office software, WebP for optimized web images and JPEG on white for legacy tools. Use the layered SVG for editing; the live-type SVG only makes the secondary lines editable, while custom angular lettering remains outlined. All primary geometry is based on the supplied reference; the tracing and the simplified symbol require visual approval for permanent brand use. Originality and trademark clearance were not performed. Confirm your rights to the supplied artwork. Avoid competitor trademarks. Do not assume print, accessibility or platform certification from file validation.
 
-### Clear space
+## Colour specifications
 
-Reserve at least 0.12 times the visible symbol height around any lockup, including beyond the SVG canvas if necessary. For the master this is approximately 30 design units. Do not treat the file viewBox as the required clear space.
-
-### Minimum recommended sizes
-
-Digital: full tagline lockup 400 CSS px; descriptor 240 px; compact 128 px; standalone symbol 32 px; simplified favicon 16 px. Print: full lockup 75 mm; descriptor 50 mm; compact 30 mm; mark 12 mm. These are design recommendations, not physically verified thresholds; use the proof sheet and enlarge if unreadable.
-
-## 03 / Colour system
-
-### Primary and supporting colours
-
-Use exact sRGB hex values. White, mist blue, soft linen and slate are supporting colours. Black, grayscale and white are functional reproduction variants. No gradients or shadows.
-
-### Print conversions
-
-ICC: FOGRA39L Coated, relative colorimetric intent. The CMYK values are LittleCMS conversions from sRGB, rounded to 0.1%. The CMYK PDF uses Ghostscript with the same target profile and includes an output intent; renderer rounding or conversion differences may occur. It is not certified PDF/X. Ask the printer to confirm stock, ink limits and required profile; proof before production.
-
-### Dark and light surfaces
-
-On white or pale backgrounds use the full-colour mark. On ocean blue use the solid white lockup for maximum contrast; the white/orange variant is for larger applications only. Avoid orange small text on blue. Do not put a complex photograph behind the logo.
-
-| Colour | HEX | RGB | CMYK % (FOGRA39L) |
+| Colour | HEX | RGB | CMYK % |
 |---|---|---|---|
-| Ocean blue | `#123B58` | 18, 59, 88 | 93.3, 49.4, 11.0, 64.7 |
-| Persimmon orange | `#C34227` | 195, 66, 39 | 0.0, 86.3, 93.3, 21.6 |
-| Pure white | `#FFFFFF` | 255, 255, 255 | 0.0, 0.0, 0.0, 0.0 |
-| Mist blue | `#EAF4F7` | 234, 244, 247 | 8.6, 3.9, 4.7, 0.0 |
-| Soft linen | `#F8F6F1` | 248, 246, 241 | 3.9, 3.1, 6.3, 0.0 |
-| Slate | `#50616C` | 80, 97, 108 | 69.8, 47.5, 39.6, 34.5 |
+| Ocean blue | #123B58 | 18, 59, 88 | 93.3, 49.4, 11.0, 64.7 |
+| Persimmon orange | #C34227 | 195, 66, 39 | 0.0, 86.3, 93.3, 21.6 |
+| Pure white | #FFFFFF | 255, 255, 255 | 0.0, 0.0, 0.0, 0.0 |
+| Mist blue | #EAF4F7 | 234, 244, 247 | 8.6, 3.9, 4.7, 0.0 |
+| Soft linen | #F8F6F1 | 248, 246, 241 | 3.9, 3.1, 6.3, 0.0 |
+| Slate | #50616C | 80, 97, 108 | 69.8, 47.5, 39.6, 34.5 |
+| Illustration water | #A8C3D1 | 168, 195, 209 | 39.6, 15.7, 14.5, 0.4 |
+| Illustration skin | #F0C3A6 | 240, 195, 166 | 5.9, 29.4, 36.9, 0.0 |
+| Illustration deep shadow | #193244 | 25, 50, 68 | 90.6, 45.5, 14.1, 80.0 |
 
-## 04 / Type and logo selection
-
-### Typography
-
-Production wordmark: Inter Display ExtraBold 800; descriptor: SemiBold 600 with tracking; tagline: Medium Italic 500. Use Inter for brand communications, with Noto Sans Devanagari as a suggested Hindi option. Inter is SIL OFL 1.1; install separately. Outlines prevent font substitution; the live-type source may differ visually.
-
-### Variant system
-
-Primary: full horizontal with both descriptor and tagline. Header: descriptor-only or compact with no small text. Stacked: tall formats. Wordmark: narrow brand text areas; lettermark: secondary internal label. Symbol: avatars and favicons. Outline: large single-colour specialty applications.
-
-### Correct usage
-
-Use supplied paths, maintain aspect ratio, preserve clear space, choose contrast-appropriate variant, and keep wordmark spelling as The Loyal Dryclean.
-
-### Incorrect usage
-
-Do not stretch, rotate, recolour arbitrarily, change type, add shadows, outlines to the primary, gradients or unrelated icons. Do not crop essential artwork, add unverified claims, or use the full lockup as a tiny avatar.
-
-## 05 / Application icons and profiles
-
-### PWA and favicon
-
-Use favicon.svg or the multi-size ICO; 16 px uses the simplified symbol. Standard icons have an ocean-blue square background. Maskable icons use a full-bleed background; essential artwork must fit inside a centered circle with radius 40% of the canvas. Monochrome uses a transparent background and a single alpha silhouette.
-
-### Android adaptive icons
-
-Foreground and background are separate 108 dp layers; essential mark is contained inside the central 66 x 66 dp viewport. Native XML resources are provided as starter assets; Android build and launcher tests remain required.
-
-### Social cropping
-
-Use shared square profile PNGs for uploads; circle files are previews, not required upload formats. Central essential content fits in a circle. Google recommends 720 x 720, and a JPEG is supplied; YouTube banner 2560 x 1440 keeps artwork in the central safe region. LinkedIn company cover uses 1512 x 256 per its official help result. Facebook 851 x 315 and WhatsApp 1200 x 630 are suggested designs, not verified current requirements. Google cover is a branded concept, not a shop photo; actual imagery may be preferable. Check the platform crop preview before saving.
-
-## 06 / Website and print production
-
-### Website integration
-
-Use the header SVG at about 148–240 CSS px, and compact SVG at 128–180 px on mobile. Preserve the existing call-first website flow. Use the footer or solid white reversed version as appropriate. Link favicon files and merge the owner manifest with its current settings. See developer instructions.
-
-### Print reproduction
-
-Use RGB vector PDF/SVG/EPS for signage workflows that request them; use FOGRA39L CMYK PDF when the vendor confirms that profile. For garment bags, labels and uniforms use the simplest high-contrast lockup. For thermal receipts use the black compact artwork or 384 px one-bit PNG (203 dpi metadata). For stamps use the simplified black mark.
-
-### Embroidery and proof
-
-The simplified monochrome symbol is digitization reference only, not a stitch program. A specialist must determine thread count, stitch density and minimum gap. Print the physical-size proof PDF at 100% and inspect. The 4096 px print PNG has 300 dpi metadata, not infinite resolution; use vector for large signage.
-
-### Rights and handoff
-
-Artwork derived from supplied reference; no competitor graphics used. No trademark clearance or exclusive-rights guarantee. Maintain the canonical master and avoid independent regenerations. Keep the manifest and changelog updated for future versions.
-
-## Source and verification links
-
-- Approved reference supplied by owner (raster board).
-- https://tldc.pages.dev/
-- https://web.dev/articles/maskable-icon
-- https://developer.android.com/develop/ui/compose/system/icon_design_adaptive
-- https://support.google.com/youtube/answer/10456525
-- https://www.linkedin.com/help/linkedin/answer/a563309
-- https://support.google.com/business/answer/6103862
-- https://github.com/rsms/inter
-
-Checked 3 December 2026. Platform upload interfaces may change.
+## Reference links
+- W3C Web App Manifest: https://www.w3.org/TR/appmanifest/
+- Android adaptive icons: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive
+- YouTube banner: https://support.google.com/youtube/answer/10456525
+- Noto: https://fonts.google.com/noto
+- Inter: https://rsms.me/inter/
