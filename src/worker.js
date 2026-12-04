@@ -1,4 +1,5 @@
 import {TABLES,emptyState,changes,validateEnvelope,DomainError,phone} from '../public/domain.js';
+import {mobileRoute,changeStatements} from './mobile.js';
 import {authorize} from './auth.js';
 const HEADERS={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'};
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:HEADERS});
@@ -27,7 +28,7 @@ async function mutate(db,op){validateEnvelope(op);const hash=await digest(op);co
  const state=await relevant(db,op),updates=changes(state,op),rev=op.base_revision+1;
  try{await db.batch([
   stmt(db,'INSERT INTO mutation_guard(id,ok) VALUES (?, (SELECT CASE WHEN revision=? THEN 1 ELSE 0 END FROM meta WHERE id=1))',op.id,op.base_revision),
-  ...updates.map(x=>write(db,x)),stmt(db,'UPDATE meta SET revision=? WHERE id=1',rev),stmt(db,'INSERT INTO mutation_log VALUES (?,?,?,?)',op.id,hash,rev,new Date().toISOString()),stmt(db,'DELETE FROM mutation_guard WHERE id=?',op.id)
+  ...updates.map(x=>write(db,x)),...changeStatements(db,rev,updates),stmt(db,'UPDATE meta SET revision=? WHERE id=1',rev),stmt(db,'INSERT INTO mutation_log VALUES (?,?,?,?)',op.id,hash,rev,new Date().toISOString()),stmt(db,'DELETE FROM mutation_guard WHERE id=?',op.id)
  ]);return json({revision:rev,replayed:false});}
  catch(e){const prev=await first(db,'SELECT hash,revision FROM mutation_log WHERE id=?',op.id);if(prev)return prev.hash===hash?json({revision:prev.revision,replayed:true}):error('id_reused','Operation ID reused',409);const latest=await first(db,'SELECT revision FROM meta WHERE id=1');if(latest.revision!==op.base_revision)return error('conflict','Server changed; resolve pending work',409);if(/constraint/i.test(String(e)))return error('conflict','Record constraint failed; review pending work',409);throw e;}
 }
@@ -38,6 +39,7 @@ export async function handle(request,env,{authenticate=authorize}={}){const url=
  try{
   if(request.method==='GET'&&url.pathname==='/api/session'){const m=await first(env.DB,'SELECT revision FROM meta WHERE id=1');return json({authenticated:true,schema_version:1,revision:m.revision});}
   if(request.method==='GET'&&url.pathname==='/api/snapshot')return json(await snapshot(env.DB));
+  if(url.pathname.startsWith('/api/mobile/'))return mobileRoute(request,env);
   if(request.method==='POST'&&url.pathname==='/api/mutations'){
    if(request.headers.get('Origin')!==url.origin||!request.headers.get('Content-Type')?.toLowerCase().startsWith('application/json'))return error('forbidden','Same-origin JSON requests only',403);
    if(Number(request.headers.get('Content-Length'))>65536)return error('too_large','Request too large',413);

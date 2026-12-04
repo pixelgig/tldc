@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ocean">#123B58</color>
+    <color name="persimmon">#C34227</color>
+    <color name="canvas">#F8F6F1</color>
+    <color name="mist">#EAF4F7</color>
+    <color name="linen">#F1ECE2</color>
+    <color name="ink">#152833</color>
+    <color name="muted">#50616C</color>
+    <color name="white">#FFFFFF</color>
+</resources>

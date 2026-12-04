@@ -6,3 +6,15 @@ dist/
 *.sqlite*
 *.sql.bak
 backups/
+
+# Android
+android/.gradle/
+android/local.properties
+android/**/build/
+android/.idea/
+*.apk
+*.aab
+*.jks
+*.keystore
+android/keystore.properties
+

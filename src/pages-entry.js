@@ -1,6 +1,6 @@
 import {handle} from './worker.js';
 import {ownerAuthorize,accountRoute} from './account.js';
-const AUTH=new Set(['/api/login','/api/logout','/api/account','/api/setup']);
+const AUTH=new Set(['/api/login','/api/mobile/login','/api/logout','/api/account','/api/setup']);
 const PUBLIC_ASSETS=new Set(['/customer.css','/customer.js','/customer-icon.svg',"/assets/brand/logo-header.svg","/assets/brand/logo-header-compact.svg","/assets/brand/logo-footer.svg","/assets/brand/logo-primary.svg","/assets/brand/logo-mark.svg","/assets/brand/logo-white.svg","/assets/brand/logo-thermal.svg","/favicon.svg","/favicon.ico","/apple-touch-icon.png","/favicon-16x16.png","/favicon-32x32.png","/favicon-48x48.png","/favicon-64x64.png","/favicon-96x96.png"]);
 const headers={'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"};
 const storefrontCSP="default-src 'self'; style-src 'self' 'sha256-1VRE65ZXUfzoZAWuUNh0DK/ojb30aAQwHmdX0MaPgMg='; script-src 'self' 'sha256-o1ZiHy4dkmUAr7/3Wmx+d+/HaKp3kqSfz2RGW+3eZlE='; img-src 'self' data: https://images.pexels.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
